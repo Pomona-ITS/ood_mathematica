@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Clean the environment
+module purge
+
+# Set working directory to home directory
+cd "${HOME}"
+
+#xfce
+source "<%= session.staged_root.join("desktops", "#{context.desktop}.sh") %>" 
+
+module load mathematica/<%= context.pom_mathematica_versions %>
+
+module list
+set -x
+wolframnb
